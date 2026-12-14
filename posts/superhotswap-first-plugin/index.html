@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="我的第一款 IDEA 插件：SuperHotSwap"><meta name="author" content="宋标">
+<meta name="referrer" content="no-referrer"><title>我的第一款 IDEA 插件：SuperHotSwap | 宋标的博客</title>
+<link rel="icon" href="/images/logo.svg"><link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css"><link rel="stylesheet" href="/css/posts.css">
+</head><body class="dark-mode"><header class="post-header"><nav aria-label="主导航">
+<a class="post-brand" href="/"> &gt;_ &nbsp; songbiao.dev</a>
+<div><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a></div>
+</nav></header><main class="post-wrap"><article class="article-content-container">
+<p class="post-kicker">SONGBIAO / DEV LOG</p><h1 class="post-title">我的第一款 IDEA 插件：SuperHotSwap</h1>
+<p class="post-meta">宋标 · IDEA 插件</p><div class="markdown-body article-content"><p>SuperHotSwap 是一款 IDEA 热更新插件。我希望它能减少操作步骤，通过可视化操作提供尽可能便捷、零配置的更新体验。</p>
+<h2>为什么开发它</h2>
+<p>开发时，每次修改 Mapper XML 都要重启项目，动辄几分钟，效率很低。已有的一些 Mapper XML 热更新方案需要引入 JAR，通过轮询文件修改事件触发更新，可能影响项目性能，也会让功能与项目耦合。</p>
+<p>我从 2021 年开始学习热更新相关知识，之前一直在输入，这次终于有机会把所学变成一个实际项目。</p>
+<h2>整体架构</h2>
+<p>项目分为 Agent、RPC 和 Client 三个核心模块：</p>
+<ul>
+<li><strong>Client</strong>：负责 IDEA 页面配置和功能扩展，在文件右键菜单中提供热更新操作。</li>
+<li><strong>Agent</strong>：通过 Attach 方法加载到目标项目中，与 Client 交互并操作项目资源。</li>
+<li><strong>RPC</strong>：负责 Client 与 Agent 之间的远程调用。Client 通过 JDK 反射和动态代理扫描 RPC 注解、生成代理类；通信采用 Socket 和对象序列化。Agent 加载后启动 Socket 监听，并通过 SPI 和反射完成双方交互。</li>
+</ul>
+<p><img src="images/image_1797219151_001.webp" alt="SuperHotSwap 整体架构"></p>
+<h2>开发环境</h2>
+<ul>
+<li>JDK 1.8</li>
+<li>IDEA 2021.3</li>
+<li>Gradle 8.7</li>
+</ul>
+<h2>支持功能</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MyBatis XML 热更新</td>
+<td>支持</td>
+<td></td>
+</tr>
+<tr>
+<td>Class 热更新</td>
+<td>支持</td>
+<td>当时仅支持方法体内的修改</td>
+</tr>
+<tr>
+<td>Spring 热更新</td>
+<td>开发中</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>以上是这篇初版介绍中的状态，后续功能请参考 <a href="/posts/superhotswap-v2/">V2.X 介绍</a>。</p>
+<h2>使用流程</h2>
+<h3>1. 安装插件</h3>
+<p>在 IDEA 中安装 ZIP 格式的插件。插件现已发布到插件市场。</p>
+<p><img src="images/image_1797219151_004.png" alt="在 IDEA 中安装插件"></p>
+<h3>2. 启动项目</h3>
+<p>安装成功后重启 IDEA，再启动项目。控制台输出 Banner 表示插件安装成功。</p>
+<p><img src="images/image_1797219151_003.png" alt="项目启动后的 Banner"></p>
+<h3>3. 更新 Mapper XML</h3>
+<p>在 Mapper XML 文件中点击 <code>File Hot Swap</code>，执行热更新。正常输出如下：</p>
+<p><img src="images/image_1797219151_002.webp" alt="Mapper XML 热更新输出"></p>
+<h3>4. 更新 Java 代码</h3>
+<p>IDEA 自动保存可能有延迟，执行热更新前记得手动保存文件。</p>
+<p><img src="images/image_1797219151_005.gif" alt="Java 热更新演示"></p>
+<h2>写在最后</h2>
+<p>项目还会继续迭代，也欢迎对开源和 IDEA 插件开发感兴趣的朋友一起参与。如果它对你有帮助，欢迎到 GitHub 点个 Star。</p>
+<ul>
+<li><a href="https://github.com/songbiaoself/SuperHotSwap">SuperHotSwap 项目地址</a></li>
+<li><a href="https://github.com/songbiaoself/easy-rpc">项目使用的 RPC 框架 easy-rpc</a></li>
+<li><a href="https://mp.weixin.qq.com/s/H5WEcjQJUktvUwAY0GXoYQ">微信公众号原文</a></li>
+</ul>
+</div>
+</article><a class="post-back" href="/">← 返回首页</a></main>
+<footer class="post-footer">© 宋标 · songbiao.dev</footer></body></html>

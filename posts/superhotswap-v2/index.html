@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SuperHotSwap：IDEA 零配置热更新插件 V2.X"><meta name="author" content="宋标">
+<meta name="referrer" content="no-referrer"><title>SuperHotSwap：IDEA 零配置热更新插件 V2.X | 宋标的博客</title>
+<link rel="icon" href="/images/logo.svg"><link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css"><link rel="stylesheet" href="/css/posts.css">
+</head><body class="dark-mode"><header class="post-header"><nav aria-label="主导航">
+<a class="post-brand" href="/"> &gt;_ &nbsp; songbiao.dev</a>
+<div><a href="/">首页</a><a href="/archives/">归档</a><a href="/categories/">分类</a><a href="/tags/">标签</a></div>
+</nav></header><main class="post-wrap"><article class="article-content-container">
+<p class="post-kicker">SONGBIAO / DEV LOG</p><h1 class="post-title">SuperHotSwap：IDEA 零配置热更新插件 V2.X</h1>
+<p class="post-meta">宋标 · IDEA 插件</p><div class="markdown-body article-content"><p><img src="images/image_1797219166_003.webp" alt="SuperHotSwap"></p>
+<p>SuperHotSwap 是一款 IDEA 热更新插件，目标是减少操作步骤，提供零配置的可视化更新体验。本文介绍 V2.X 的功能和使用方式。</p>
+<h2>开发环境</h2>
+<ul>
+<li>JDK 1.8</li>
+<li>IDEA 2021.3</li>
+<li>Gradle 8.7</li>
+</ul>
+<h2>支持功能</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MyBatis XML 热更新</td>
+<td>支持 select、insert、delete、update、resultMap、parameterMap、sql、cache 等内容</td>
+</tr>
+<tr>
+<td>Class 热更新</td>
+<td>原生支持修改方法体；修改字段、方法、类以及 Lombok 注解等增强功能需要安装 DCEVM 补丁</td>
+</tr>
+<tr>
+<td>Spring 热更新</td>
+<td>支持 Bean 注册、销毁和动态更新 RequestMapping</td>
+</tr>
+<tr>
+<td>远程热更新</td>
+<td>开发中</td>
+</tr>
+</tbody></table>
+<h2>使用流程</h2>
+<h3>1. 安装插件</h3>
+<p>在 IDEA 插件市场搜索并安装 SuperHotSwap。</p>
+<p><img src="images/image_1797219166_007.png" alt="IDEA 插件市场中的 SuperHotSwap"></p>
+<h3>2. 启动项目</h3>
+<p>安装后重启 IDEA，再启动项目。控制台输出 Banner 表示插件安装成功。</p>
+<p><img src="images/image_1797219166_009.png" alt="项目启动后的 Banner"></p>
+<h3>3. 更新 Mapper XML</h3>
+<p>在 Mapper XML 文件中点击 <code>File Hot Swap</code>，执行热更新。正常输出如下：</p>
+<p><img src="images/image_1797219166_010.png" alt="Mapper XML 热更新输出"></p>
+<h3>4. 更新 Java 代码</h3>
+<p>默认支持方法体内的代码修改；修改方法、字段等内容需要安装补丁，方法见下文。</p>
+<p><img src="images/image_1797219166_016.gif" alt="Java 热更新演示"></p>
+<h3>5. 更新 Spring 组件</h3>
+<p>支持动态创建、编辑和删除接口。<a href="https://mp.weixin.qq.com/s/QPviEak1uvmJlDcB4I-3ZQ">微信公众号原文</a>中有视频演示。</p>
+<h3>6. 更新 JAR 文件</h3>
+<p>支持对 <code>.class</code> 文件和 JAR 包内源码文件进行热更新。</p>
+<p><img src="images/image_1797219166_013.png" alt="JAR 文件热更新"></p>
+<h3>7. 批量热更新</h3>
+<p>支持在 IDEA Project 窗口和 Git 修改记录窗口中选择目录或文件，进行批量热更新。<a href="https://mp.weixin.qq.com/s/QPviEak1uvmJlDcB4I-3ZQ">微信公众号原文</a>中有视频演示。</p>
+<p><img src="images/image_1797219166_012.png" alt="批量热更新"></p>
+<h2>安装热更新补丁</h2>
+<p>原生类热更新存在以下限制：</p>
+<ul>
+<li>新旧类的父类必须相同。</li>
+<li>实现的接口数量和接口必须相同。</li>
+<li>类的访问修饰符必须一致。</li>
+<li>字段数量和字段名必须一致。</li>
+<li>新增或删除的方法必须使用 private static 或 final 修饰。</li>
+<li>可以修改方法体。</li>
+</ul>
+<p>如需突破这些限制，可安装对应 JDK 版本的 <a href="https://github.com/dcevm/dcevm">DCEVM 补丁</a>。下载对应版本后按其说明安装。</p>
+<p><img src="images/image_1797219166_011.png" alt="下载 DCEVM 补丁"></p>
+<p>安装后查看 Java 版本，成功输出示例如下：</p>
+<p><img src="images/image_1797219166_014.png" alt="安装后查看 Java 版本"></p>
+<h2>实现原理</h2>
+<p>可以阅读<a href="https://mp.weixin.qq.com/s?__biz=MzkyMTQ3NjIwOQ==&amp;mid=2247483867&amp;idx=1&amp;sn=1fc68ee875a18b180ac55363b2825f76&amp;scene=21#wechat_redirect">往期实现原理文章</a>了解更多。</p>
+<h2>项目与联系</h2>
+<p>提供有偿支持，联系方式如下：</p>
+<ul>
+<li><a href="https://github.com/songbiaoself/SuperHotSwap">GitHub：SuperHotSwap</a></li>
+<li><a href="https://gitee.com/song_biao/super-hot-swap">Gitee：super-hot-swap</a></li>
+<li>邮箱：<a href="mailto:646997146@qq.com">646997146@qq.com</a></li>
+<li>公众号：CodeRevolt</li>
+</ul>
+</div>
+</article><a class="post-back" href="/">← 返回首页</a></main>
+<footer class="post-footer">© 宋标 · songbiao.dev</footer></body></html>
