@@ -2803,3 +2803,58 @@ pre .javascript .function {
   display: inline-block;
   box-sizing: border-box;
 }
+
+/* Match the reading views to the workbench while retaining the light theme. */
+.dark-mode {
+  color-scheme: dark;
+  --background-color: #101517;
+  --second-background-color: #192123;
+  --primary-color: #a1f4c4;
+  --first-text-color: #edf2ef;
+  --second-text-color: #d2dcd7;
+  --third-text-color: #a2adab;
+  --fourth-text-color: #202b2a;
+  --default-text-color: #c3cdca;
+  --border-color: #3b4a48;
+  --selection-color: #296649;
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --shadow-hover-color: rgba(0, 0, 0, 0.3);
+  --scrollbar-color: #596f68;
+  --scroll-bar-bg-color: #202b2a;
+  --link-color: #b0e8cb;
+  --copyright-info-color: #efa67c;
+  --avatar-background-color: #263d33;
+}
+.header-wrapper .header-content .left .logo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-wrapper .header-content .left .logo-title::before {
+  content: ">_";
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  color: var(--primary-color);
+  background: var(--second-background-color);
+  font: 600 12px/1 monospace;
+}
+.dark-mode .header-wrapper {
+  box-shadow: 0 1px 0 var(--border-color);
+}
+.dark-mode .archive-container,
+.dark-mode .category-list-container,
+.dark-mode .tagcloud-container,
+.dark-mode .article-content-container {
+  box-shadow: none;
+}
+.dark-mode .markdown-body a {
+  color: var(--primary-color);
+}
+body :focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}

@@ -33,7 +33,7 @@ KEEP.initModeToggle = () => {
       if (styleStatus) {
         styleStatus.isDark ? this.enableDarkMode() : this.enableLightMode();
       } else {
-        this.isDarkPrefersColorScheme().matches ? this.enableDarkMode() : this.enableLightMode();
+        this.enableDarkMode();
       }
     },
 
